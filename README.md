@@ -6,7 +6,7 @@ E-commerce demo app using [Ionic Portals](https://ionic.io/docs/portals) with [C
 
 ## Overview
 
-The app is built for iOS and Android. Both use the same web resources for their Portals, and **live updates are wired on both platforms** through the Capawesome provider for the [Ionic Live Update Provider SDK](https://github.com/ionic-team/live-update-provider-sdk) (`1.0.0`). This relies on Ionic Portals `0.14.0`, which ships the provider consumer API on iOS and Android.
+The app is built for iOS and Android. Both use the same web resources for their Portals, and **live updates are wired on both platforms** through the Capawesome provider for the [Ionic Live Update Provider SDK](https://github.com/ionic-team/live-update-provider-sdk) (`1.0.0`). This relies on Ionic Portals `0.15.0` and Capacitor 9. Portals has shipped the provider consumer API on iOS and Android since `0.14.0`.
 
 ## Project structure
 
@@ -24,7 +24,7 @@ The app is built for iOS and Android. Both use the same web resources for their 
 Each Portal is configured with a live update manager backed by the Capawesome provider:
 
 - The web content for the portals is published to Capawesome Cloud (see `capawesome.config.json`, which maps `web/` and `featured-component/` to two Capawesome Cloud apps).
-- On **iOS**, `AppDelegate.swift` constructs one `LiveUpdateIonicManager` per Portal (with the Capawesome Cloud `appId` and a `channel`; portals with the same `appId` and `channel` share their active bundle) and attaches it via `liveUpdateSource: .provider(manager:)`.
+- On **iOS**, `AppDelegate.swift` constructs one `LiveUpdateIonicManager` per Portal with the Capawesome Cloud `appId` and a `channel`, and attaches it via `liveUpdateSource: .provider(manager:)`. Portals with the same `appId` share their active bundle, so they must use the same `channel`.
 - On **Android**, `EcommerceApp.java` does the same and attaches the manager via `PortalBuilder.setLiveUpdateProviderManager(...)`.
 - On launch, the app triggers `syncProvider()` for each Portal to fetch the latest bundle from Capawesome Cloud. Because the managers are constructed directly (there is no registry or registration step anymore), no retry logic is needed.
 
@@ -46,6 +46,7 @@ Each Portal ships with **bundled seed content** so it renders on first launch an
 
 ## Prerequisites
 
+- Node.js 24 or newer, Xcode 27 or newer and Android Studio 2026.1.4 or newer, as Capacitor 9 requires.
 - Two **Capawesome Cloud apps** (one for `web/`, one for `featured-component/`). Create them at [cloud.capawesome.io](https://cloud.capawesome.io/) and note their app IDs.
 
 ## Getting started
@@ -85,7 +86,7 @@ npx @capawesome/cli apps:liveupdates:upload --app-id <FEATURED_APP_ID> --path ./
 
 ### 4. Run on iOS
 
-The Capawesome plugin is referenced from the app's `package.json` (in `ios/Portals Ecommerce/`) so the Podfile can resolve it via `node_modules` (the native app has no co-located Capacitor web project). Install the npm dependency, then the pods:
+The Capawesome plugin and the Capacitor Camera plugin are referenced from the app's `package.json` (in `ios/Portals Ecommerce/`) so the Podfile can resolve them via `node_modules` (the native app has no co-located Capacitor web project). Install the npm dependencies, then the pods:
 
 ```bash
 cd "./ios/Portals Ecommerce/"
@@ -112,7 +113,8 @@ Then open `android/PortalsEcommerce` in Android Studio (or run `./gradlew :app:a
 This project is configured to use the Capawesome provider integration with Ionic Portals:
 
 - The `Podfile` includes `CapawesomeCapacitorLiveUpdate/IonicProvider` (the opt-in subspec that compiles in the provider classes).
-- `IonicPortals` is pinned to `0.14.0` (the version built against Live Update Provider SDK `1.0.0`).
+- `IonicPortals` is pinned to `0.15.0` (built against Capacitor 9 and Live Update Provider SDK `1.0.0`).
+- `CapacitorCamera` is installed from `node_modules`, because version 9 of the Camera plugin is not on CocoaPods trunk.
 - Portals are configured with `liveUpdateSource: .provider(manager:)` using directly constructed `LiveUpdateIonicManager` instances.
 
 ## Android implementation notes
@@ -120,7 +122,7 @@ This project is configured to use the Capawesome provider integration with Ionic
 This project wires the Capawesome provider integration into the native Android Portals host:
 
 - The Capacitor and Capawesome plugin Gradle modules are consumed from the local `node_modules` (see `settings.gradle`), since the native host has no `npx cap sync`.
-- `io.ionic:portals` is pinned to `0.14.0` (the version built against Live Update Provider SDK `1.0.0`). It brings `io.ionic:liveupdateprovider` transitively, which the plugin needs at runtime (the plugin's own dependency on it is compile-time only). The transitive Maven `com.capacitorjs:core` is excluded so the single local `:capacitor-android` module provides Capacitor.
+- `io.ionic:portals` is pinned to `0.15.0` (built against Capacitor 9 and Live Update Provider SDK `1.0.0`). It brings `io.ionic:liveupdateprovider` transitively, which the plugin needs at runtime (the plugin's own dependency on it is compile-time only). The transitive Maven `com.capacitorjs:core` is excluded so the single local `:capacitor-android` module provides Capacitor.
 - Portals are configured with `setLiveUpdateProviderManager(...)` using directly constructed `LiveUpdateIonicManager` instances. No Gradle opt-in property is needed anymore.
 
 ## License
