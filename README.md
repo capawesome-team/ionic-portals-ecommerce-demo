@@ -6,7 +6,7 @@ E-commerce demo app using [Ionic Portals](https://ionic.io/docs/portals) with [C
 
 ## Overview
 
-The app is built for iOS and Android. Both use the same web resources for their Portals, and **live updates are wired on both platforms** through the Capawesome provider for the [Ionic Live Update Provider SDK](https://github.com/ionic-team/live-update-provider-sdk) (`1.0.0`). This relies on Ionic Portals `0.15.0` and Capacitor 9. Portals ships the provider consumer API on iOS and Android since `0.14.0`.
+The app is built for iOS and Android. Both use the same web resources for their Portals, and **live updates are wired on both platforms** through the Capawesome provider for the [Ionic Live Update Provider SDK](https://github.com/ionic-team/live-update-provider-sdk) (`1.0.0`). This relies on Ionic Portals `0.15.0` and Capacitor 9. Portals has shipped the provider consumer API on iOS and Android since `0.14.0`.
 
 ## Project structure
 
@@ -46,6 +46,7 @@ Each Portal ships with **bundled seed content** so it renders on first launch an
 
 ## Prerequisites
 
+- Node.js 24 or newer, Xcode 27 or newer and Android Studio 2026.1.4 or newer, as Capacitor 9 requires.
 - Two **Capawesome Cloud apps** (one for `web/`, one for `featured-component/`). Create them at [cloud.capawesome.io](https://cloud.capawesome.io/) and note their app IDs.
 
 ## Getting started
