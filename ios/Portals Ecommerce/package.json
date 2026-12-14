@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@capawesome/capacitor-live-update": "^8.7.0"
+    "@capacitor/camera": "^9.0.1",
+    "@capawesome/capacitor-live-update": "^9.0.0"
   },
   "scripts": {
     "start": "react-scripts start",
